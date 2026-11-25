@@ -4,20 +4,20 @@
 
 - [x] Confirm the public GitHub username: `ZephBuilds` (renamed 2026-11-25).
 - [x] Use the public display identity: `Josef González · ZephBuilds`.
-- [ ] Confirm the public contact method.
+- [x] Use the public GitHub profile as the contact path.
 - [x] Create public `enterprise-rag-agent` repository after Josef's approval.
 - [x] Create public `bao-agent-demo` repository after final privacy review.
-- [ ] Create public `ZephBuilds.github.io` repository after final privacy review.
+- [x] Create public `ZephBuilds.github.io` repository after final privacy review.
 - [x] Link the two published projects from `index.html`.
 
 ## Privacy review
 
-- [ ] Search for private names, usernames, emails, phone numbers, tokens, IDs,
+- [x] Search for private names, usernames, emails, phone numbers, tokens, IDs,
   home paths, Discord/Telegram references, server names, and internal URLs.
-- [ ] Confirm that fixtures and outputs are fictional.
-- [ ] Confirm that `.env`, logs, caches, generated output, and local virtual
+- [x] Confirm that fixtures and outputs are fictional.
+- [x] Confirm that `.env`, logs, caches, generated output, and local virtual
   environments are ignored.
-- [ ] Inspect the complete Git history before every first push.
+- [x] Inspect the complete Git history before every first push.
 
 ## Project verification
 
@@ -52,7 +52,7 @@ code.
 - [x] Check desktop and mobile widths locally (2026-11-20 captures).
 - [x] Check keyboard navigation and visible focus (2026-11-24 capture: first
   `Tab` exposes the skip link with a visible 2px outline).
-- [ ] Validate that every public link resolves.
+- [x] Validate that every public link resolves (HTTP 200 on 2026-11-25).
 - [x] Capture one desktop and one mobile screenshot.
 
 The capture command writes validated 1440×900 and 390×844 PNGs to
@@ -71,17 +71,17 @@ The command verifies the focused element and computed outline before writing
 
 - [x] Add confirmed description and topics to `enterprise-rag-agent`.
 - [x] Add confirmed description and topics to `bao-agent-demo`.
-- [ ] Add confirmed description and topics to `ZephBuilds.github.io`.
-- [ ] Confirm license and security policy.
-- [ ] Use a clean initial commit with no unrelated workspace history.
+- [x] Add confirmed description and topics to `ZephBuilds.github.io`.
+- [x] Confirm license and security policy.
+- [x] Use a clean initial commit with no unrelated workspace history.
 - [x] Enable GitHub Actions and confirm a green run for `enterprise-rag-agent`.
 - [x] Confirm first green run for `bao-agent-demo`.
-- [ ] Confirm first green run for `ZephBuilds.github.io`.
+- [x] Confirm first green run for `ZephBuilds.github.io`.
 - [ ] Pin the two engineering projects on the public profile.
 
 ## Launch
 
-- [ ] Publish the portfolio with GitHub Pages or another approved static host.
+- [x] Publish the portfolio at `https://zephbuilds.github.io/`.
 - [ ] Add final URLs to CV and LinkedIn copy.
 - [ ] Publish externally only after Josef reviews the final screenshots and
   explicitly approves the push.

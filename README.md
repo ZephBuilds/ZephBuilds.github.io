@@ -3,6 +3,8 @@
 Dependency-free static portfolio for three sanitized AI-agent engineering case
 studies.
 
+Live site: https://zephbuilds.github.io/
+
 ## Local preview
 
 ```bash

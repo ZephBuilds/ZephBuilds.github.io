@@ -30,6 +30,17 @@ cost, and error telemetry.
 
 [View the repository](https://github.com/ZephBuilds/bao-agent-demo)
 
+### Engineering Portfolio
+
+A dependency-free portfolio that connects each engineering claim to executable
+evidence, versioned metrics, local verification, and green CI.
+
+- 86 passing project tests represented
+- 72 portfolio contract tests
+- Live on GitHub Pages
+
+[View the portfolio](https://zephbuilds.github.io/)
+
 ## Focus
 
 - Python and AI-agent engineering
@@ -37,5 +48,5 @@ cost, and error telemetry.
 - Guardrails and trust boundaries
 - Observability, automation, and CI
 
-I am preparing these projects for public review and looking for practical AI
-systems work.
+I am looking for practical AI systems work where reliability, evaluation, and
+clear engineering evidence matter.
