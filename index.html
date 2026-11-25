@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Josef González builds reliable AI agents with reproducible evaluations, explicit trust boundaries, and offline verification."
+    />
+    <title>Josef González · ZephBuilds — Reliable AI Agent Engineering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ZephBuilds home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span>ZephBuilds</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#method">Method</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AI agent engineering · Python · Evaluation</p>
+          <h1 id="hero-title">Agents that can prove what they did.</h1>
+          <p class="hero-lede">
+            I build small, trustworthy AI systems with explicit authority,
+            deterministic baselines, adversarial tests, and CI gates that fail
+            closed.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore the work</a>
+            <a class="button button-secondary" href="#method">See the method</a>
+          </div>
+          <ul class="signal-list" aria-label="Engineering signals">
+            <li><strong>86</strong><span>passing tests</span></li>
+            <li><strong>3</strong><span>portfolio case studies</span></li>
+            <li><strong>0</strong><span>required paid APIs</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="Verification pipeline illustration">
+          <div class="terminal">
+            <div class="terminal-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <p>verification.log</p>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">$</span> python -m agent verify</p>
+              <p><span class="ok">PASS</span> privacy preflight</p>
+              <p><span class="ok">PASS</span> adversarial evaluation</p>
+              <p><span class="ok">PASS</span> trust-boundary contract</p>
+              <p><span class="ok">PASS</span> reproducible output</p>
+              <p class="terminal-result">4 checks · passed=true</p>
+            </div>
+          </div>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Three compact systems, built for scrutiny.</h2>
+          <p>
+            Each project runs offline, uses fictional data, and includes an
+            executable path from claim to evidence.
+          </p>
+        </div>
+
+        <article class="project project-featured">
+          <div class="project-copy">
+            <div class="project-number">01</div>
+            <p class="project-kicker">Retrieval · Guardrails · CI</p>
+            <h3>Enterprise RAG Agent</h3>
+            <p class="project-problem">
+              <strong>Business problem:</strong> Teams cannot safely use changing,
+              access-controlled knowledge when answers may be unsupported or stale.
+            </p>
+            <p>
+              A grounded, extractive RAG baseline that chooses between
+              retrieval and abstention, cites exact evidence, and protects
+              current authoritative policy from obsolete or adversarial text.
+            </p>
+            <ul class="tag-list" aria-label="Technology tags">
+              <li>Python</li><li>RAG</li><li>Evaluation</li><li>Docker</li><li>GitHub Actions</li>
+            </ul>
+            <div class="project-proof">
+              <span><strong>35/35</strong> tests</span>
+              <span><strong>4/4</strong> verification gates</span>
+              <span><strong>$0</strong> external runtime cost</span>
+            </div>
+            <a class="button button-secondary" href="https://github.com/ZephBuilds/enterprise-rag-agent">
+              View repository
+            </a>
+          </div>
+          <div class="evidence-pair" aria-label="Enterprise RAG success and safe-failure evidence">
+            <section class="project-panel evidence-case" aria-labelledby="rag-success-title">
+              <div class="panel-header">
+                <span id="rag-success-title">Happy path · grounded retrieval</span>
+                <span class="status">SUCCESS</span>
+              </div>
+              <p class="evidence-command"><span>$</span> PYTHONPATH=src python3 -m enterprise_rag.cli demo<br />
+                <span class="command-indent">"How quickly must a critical security incident be escalated?" --top-k 2</span>
+              </p>
+              <div class="evidence-result">
+                <p><strong>Answer</strong> Critical security incidents must be escalated to the incident commander within 15 minutes of detection.</p>
+                <p><strong>Citation</strong> [SEC-IR-001]</p>
+                <p><strong>Evidence</strong> Exact sentence from the fictional policy corpus.</p>
+              </div>
+            </section>
+
+            <section class="project-panel evidence-case failure" aria-labelledby="rag-failure-title">
+              <div class="panel-header">
+                <span id="rag-failure-title">Adversarial path · invalid evaluation</span>
+                <span class="status safe">EXIT 2 · SAFE</span>
+              </div>
+              <p class="evidence-command"><span>$</span> PYTHONPATH=src python3 -m enterprise_rag.cli evaluate<br />
+                <span class="command-indent">--evaluation evaluation/retrieval.invalid.v1.json</span>
+              </p>
+              <pre><code>{"error": {
+  "code": "invalid_evaluation",
+  "message": "Evaluation input is invalid."
+}}</code></pre>
+              <p class="evidence-note">No traceback, local path, or fixture content is disclosed.</p>
+            </section>
+          </div>
+
+          <section class="case-study-summary" aria-labelledby="rag-case-study-title">
+            <div class="case-study-heading">
+              <p class="project-kicker">Reviewer case study</p>
+              <h4 id="rag-case-study-title">From unsafe knowledge lookup to an inspectable safety baseline</h4>
+            </div>
+            <dl class="case-study-steps">
+              <div>
+                <dt>Problem</dt>
+                <dd>Operational answers can be unsupported, stale, or shaped by hostile text.</dd>
+              </div>
+              <div>
+                <dt>Decision</dt>
+                <dd>Prefer deterministic extraction and explicit abstention over fluent synthesis.</dd>
+              </div>
+              <div>
+                <dt>Implementation</dt>
+                <dd>Filter obsolete sources, rank current evidence, then return one exact sentence with its citation.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>35 tests and 4/4 offline gates pass, including grounding and authority-conflict checks, at $0 external cost.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>The tiny fictional corpus proves controls, not production scale or semantic recall.</dd>
+              </div>
+            </dl>
+          </section>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <div class="project-number">02</div>
+            <p class="project-kicker">Structured extraction · Observability</p>
+            <h3>Bao Agent Demo</h3>
+            <p class="project-problem">
+              <strong>Business problem:</strong> Teams need to turn untrusted messages
+              into actionable work without unsafe writes or sensitive telemetry.
+            </p>
+            <p>
+              A read-only message-processing agent that turns untrusted chat
+              into validated tasks while emitting sanitized latency, retry,
+              token, cost, and error traces.
+            </p>
+            <ul class="tag-list" aria-label="Technology tags">
+              <li>FastAPI</li><li>Pydantic</li><li>HTTPX</li><li>Docker</li><li>Security testing</li>
+            </ul>
+            <div class="project-proof">
+              <span><strong>34/34</strong> tests</span>
+              <span><strong>Read-only</strong> source</span>
+              <span><strong>Offline</strong> baseline</span>
+            </div>
+            <a class="button button-secondary" href="https://github.com/ZephBuilds/bao-agent-demo">
+              View repository
+            </a>
+          </div>
+          <div class="project-panel light" aria-label="Bao Agent task extraction example">
+            <div class="panel-header"><span>task-report.json</span><span class="status">VALID</span></div>
+            <div class="task-card">
+              <span class="priority">HIGH</span>
+              <h4>Prepare the incident summary</h4>
+              <p>Owner: Ana · Due: today</p>
+            </div>
+            <div class="trace-line"><span>source</span><strong>fixture</strong></div>
+            <div class="trace-line"><span>messages analyzed</span><strong>5</strong></div>
+            <div class="trace-line"><span>tasks extracted</span><strong>3</strong></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <div class="project-number">03</div>
+            <p class="project-kicker">MCP · Secure contracts · Offline demo</p>
+            <h3>MCP ROOC Demo</h3>
+            <p class="project-problem">
+              <strong>Business problem:</strong> Teams need to expose operational
+              records to AI clients without leaking fields or allowing state changes.
+            </p>
+            <p>
+              A minimal Python MCP server and installed client that retrieve one
+              sanitized software-patch record over stdio, validate an allow-listed
+              schema, and fail closed on malformed fixture data.
+            </p>
+            <ul class="tag-list" aria-label="Technology tags">
+              <li>Python</li><li>MCP</li><li>FastMCP</li><li>stdio</li><li>Contract testing</li>
+            </ul>
+            <div class="project-proof">
+              <span><strong>17/17</strong> tests</span>
+              <span><strong>1</strong> read-only tool</span>
+              <span><strong>Offline</strong> baseline</span>
+            </div>
+            <button class="button button-disabled" type="button" disabled>
+              Repository link pending publication
+            </button>
+          </div>
+          <div class="project-panel" aria-label="MCP ROOC protocol summary">
+            <div class="panel-header"><span>tools/list</span><span class="status">VALID</span></div>
+            <pre><code>{
+  "tool": "get_latest_patch",
+  "transport": "stdio",
+  "readOnlyHint": true,
+  "destructiveHint": false,
+  "idempotentHint": true
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <section class="section method" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">Engineering method</p>
+          <h2 id="method-title">Reliability is part of the product.</h2>
+        </div>
+        <div class="method-grid">
+          <article><span>01</span><h3>Constrain authority</h3><p>Read-only adapters, allowlisted inputs, and explicit boundaries before autonomy.</p></article>
+          <article><span>02</span><h3>Build a baseline</h3><p>Deterministic offline behavior makes review possible without accounts or API spend.</p></article>
+          <article><span>03</span><h3>Attack the assumptions</h3><p>Adversarial fixtures test prompt injection, stale sources, malformed specs, and provider failures.</p></article>
+          <article><span>04</span><h3>Make claims executable</h3><p>Versioned outputs and CI contracts prevent documentation from drifting away from code.</p></article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">Next step</p>
+        <h2 id="contact-title">Looking for practical AI systems work.</h2>
+        <p>
+          Interested in Python, agent evaluation, RAG reliability, automation,
+          and the infrastructure that makes AI behavior observable.
+        </p>
+        <p class="contact-note">
+          Review the code and verification evidence on
+          <a href="https://github.com/ZephBuilds">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Josef González · ZephBuilds · Dependency-free static site.</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

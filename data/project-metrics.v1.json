@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "project": "enterprise-rag-agent",
+  "test_total": 35,
+  "provenance": {
+    "strategy": "unittest-discovery",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test*.py",
+    "test_inventory_sha256": "81bcbb8f0f0e11b709199141e90b81274966fd051932bf2301e522573b5cc742"
+  }
+}

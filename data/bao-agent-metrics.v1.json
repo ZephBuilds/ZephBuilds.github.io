@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "project": "bao-agent-demo",
+  "test_total": 34,
+  "provenance": {
+    "strategy": "pytest-collection",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m pytest --collect-only -q -p no:cacheprovider",
+    "test_inventory_sha256": "6e2f7cdef0f9d062744e6b7fc7b8a99854c1e31f093bf5564407e8ffafac3aec"
+  }
+}
