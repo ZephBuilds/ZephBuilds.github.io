@@ -12,22 +12,23 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 PROJECT_METRICS = ROOT / "data" / "project-metrics.v1.json"
-MCP_ROOC_METRICS = ROOT / "data" / "mcp-rooc-metrics.v1.json"
+MCP_RELEASE_METRICS = ROOT / "data" / "mcp-release-monitor-metrics.v1.json"
 BAO_AGENT_METRICS = ROOT / "data" / "bao-agent-metrics.v1.json"
 REQUIRED_EVIDENCE = {
     ROOT / "public" / "evidence" / "portfolio-desktop.png": (1440, 900),
     ROOT / "public" / "evidence" / "portfolio-mobile.png": (390, 844),
-    ROOT / "public" / "evidence" / "portfolio-projects.png": (1440, 2500),
+    ROOT / "public" / "evidence" / "portfolio-projects.png": (1440, 4000),
 }
-REQUIRED_SECTIONS = {"work", "method", "contact"}
+REQUIRED_SECTIONS = {"work", "method", "fit", "contact"}
 CANONICAL_PROJECT_TITLES = (
     "Bao Agent Demo",
     "Enterprise RAG Agent",
-    "MCP ROOC Demo",
+    "MCP Release Monitor",
 )
 PUBLISHED_REPOSITORY_URLS = {
     "https://github.com/ZephBuilds/enterprise-rag-agent",
     "https://github.com/ZephBuilds/bao-agent-demo",
+    "https://github.com/ZephBuilds/mcp-release-monitor",
 }
 PRIVATE_MARKERS = (
     "/home/",
@@ -235,7 +236,7 @@ def main() -> int:
     reduced_motion_transition = False
     reduced_motion_animation = False
     enterprise_rag_test_total: int | None = None
-    mcp_rooc_test_total: int | None = None
+    mcp_release_test_total: int | None = None
     bao_agent_test_total: int | None = None
     for evidence_path, expected_dimensions in REQUIRED_EVIDENCE.items():
         try:
@@ -278,26 +279,26 @@ def main() -> int:
                 enterprise_rag_test_total = test_total
 
     try:
-        mcp_metrics = json.loads(MCP_ROOC_METRICS.read_text(encoding="utf-8"))
+        mcp_metrics = json.loads(MCP_RELEASE_METRICS.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        errors.append(f"invalid MCP ROOC metrics: {error}")
+        errors.append(f"invalid MCP Release Monitor metrics: {error}")
     else:
         if not isinstance(mcp_metrics, dict):
-            errors.append("MCP ROOC metrics must be a JSON object")
+            errors.append("MCP Release Monitor metrics must be a JSON object")
         else:
             if mcp_metrics.get("schema_version") != 1:
-                errors.append("MCP ROOC metrics schema_version must be 1")
-            if mcp_metrics.get("project") != "mcp-rooc-demo":
-                errors.append("MCP ROOC metrics must describe mcp-rooc-demo")
+                errors.append("MCP Release Monitor metrics schema_version must be 1")
+            if mcp_metrics.get("project") != "mcp-release-monitor":
+                errors.append("MCP Release Monitor metrics must describe mcp-release-monitor")
             test_total = mcp_metrics.get("test_total")
             if (
                 isinstance(test_total, bool)
                 or not isinstance(test_total, int)
                 or test_total < 1
             ):
-                errors.append("MCP ROOC metrics test_total must be a positive integer")
+                errors.append("MCP Release Monitor metrics test_total must be a positive integer")
             else:
-                mcp_rooc_test_total = test_total
+                mcp_release_test_total = test_total
 
     try:
         bao_metrics = json.loads(BAO_AGENT_METRICS.read_text(encoding="utf-8"))
@@ -423,7 +424,7 @@ def main() -> int:
     canonical_test_totals = (
         enterprise_rag_test_total,
         bao_agent_test_total,
-        mcp_rooc_test_total,
+        mcp_release_test_total,
     )
     if all(total is not None for total in canonical_test_totals):
         aggregate_test_total = sum(
@@ -474,25 +475,25 @@ def main() -> int:
                 "Enterprise RAG Agent must show exactly "
                 f"{expected_test_proof[0]} tests in project proof"
             )
-    mcp_rooc_cards = [
-        card for card in parser.project_cards if card["title"] == "MCP ROOC Demo"
+    mcp_release_cards = [
+        card for card in parser.project_cards if card["title"] == "MCP Release Monitor"
     ]
-    if len(mcp_rooc_cards) != 1:
+    if len(mcp_release_cards) != 1:
         errors.append(
-            "expected exactly one MCP ROOC Demo project card, "
-            f"found {len(mcp_rooc_cards)}"
+            "expected exactly one MCP Release Monitor project card, "
+            f"found {len(mcp_release_cards)}"
         )
-    elif mcp_rooc_test_total is not None:
+    elif mcp_release_test_total is not None:
         expected_test_proof = (
-            f"{mcp_rooc_test_total}/{mcp_rooc_test_total}",
+            f"{mcp_release_test_total}/{mcp_release_test_total}",
             "tests",
         )
         test_proofs = [
-            proof for proof in mcp_rooc_cards[0]["proofs"] if proof[1] == "tests"
+            proof for proof in mcp_release_cards[0]["proofs"] if proof[1] == "tests"
         ]
         if test_proofs != [expected_test_proof]:
             errors.append(
-                "MCP ROOC Demo must show exactly "
+                "MCP Release Monitor must show exactly "
                 f"{expected_test_proof[0]} tests in project proof"
             )
     bao_agent_cards = [
@@ -526,7 +527,7 @@ def main() -> int:
         return 1
     print(
         "PASS: structure, viewport, accessibility, anchors, assets, project cards, "
-        "derived aggregate test total, Enterprise RAG, Bao Agent, and MCP ROOC "
+        "derived aggregate test total, Enterprise RAG, Bao Agent, and MCP Release Monitor "
         "test proofs, publication gates, "
         "reduced motion, privacy"
     )

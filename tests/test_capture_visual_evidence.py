@@ -127,7 +127,7 @@ class VisualEvidenceTest(unittest.TestCase):
             (
                 ("desktop", 1440, 900, "/"),
                 ("mobile", 390, 844, "/"),
-                ("projects", 1440, 2500, "/?evidence=projects#work"),
+                ("projects", 1440, 4000, "/?evidence=projects#work"),
             ),
             capture.VIEWS,
         )
@@ -157,12 +157,12 @@ class VisualEvidenceTest(unittest.TestCase):
                     "portfolio-projects.png",
                     "http://127.0.0.1:43123/?evidence=projects#work",
                     1440,
-                    2500,
+                    4000,
                 ),
                 captured[-1],
             )
             self.assertEqual(output / "portfolio-projects.png", outputs[-1])
-            capture.validate_png(outputs[-1], 1440, 2500)
+            capture.validate_png(outputs[-1], 1440, 4000)
 
     def test_validate_png_accepts_expected_dimensions(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -487,7 +487,7 @@ class VisualEvidenceTest(unittest.TestCase):
 
             expected_desktop = _test_png(1440, 900)
             expected_mobile = _test_png(390, 844)
-            expected_projects = _test_png(1440, 2500)
+            expected_projects = _test_png(1440, 4000)
 
             def successful_capture(
                 _firefox, _url, staged_output, width, height, _profile
@@ -563,7 +563,7 @@ class VisualEvidenceTest(unittest.TestCase):
 
             expected_desktop = _test_png(1440, 900)
             expected_mobile = _test_png(390, 844)
-            expected_projects = _test_png(1440, 2500)
+            expected_projects = _test_png(1440, 4000)
 
             def successful_capture(
                 _firefox, _url, staged_output, width, height, _profile

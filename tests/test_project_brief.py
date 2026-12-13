@@ -9,7 +9,7 @@ INDEX = PROJECT_ROOT / "index.html"
 CANONICAL_PROJECT_TITLES = (
     "Enterprise RAG Agent",
     "Bao Agent Demo",
-    "MCP ROOC Demo",
+    "MCP Release Monitor",
 )
 
 
@@ -77,6 +77,42 @@ class ProjectBriefContractTest(unittest.TestCase):
             )
 
             self.assertIn(f"Business problem: {canonical_problem}", card_text)
+
+    def test_each_project_has_a_reviewer_case_study(self) -> None:
+        html = INDEX.read_text(encoding="utf-8")
+
+        self.assertEqual(3, html.count("Reviewer case study"))
+        for project_id in ("rag", "bao", "mcp"):
+            self.assertEqual(
+                1,
+                html.count(f'id="{project_id}-case-study-title"'),
+                f"expected one reviewer case study for {project_id}",
+            )
+
+    def test_role_fit_is_visible_and_matches_brief(self) -> None:
+        brief = PROJECT_BRIEF.read_text(encoding="utf-8")
+        html = INDEX.read_text(encoding="utf-8")
+
+        self.assertIn("## Role fit", brief)
+        self.assertIn('id="fit"', html)
+        for capability in (
+            "AI agent engineering",
+            "RAG and evaluation",
+            "Python automation",
+        ):
+            self.assertIn(capability, brief)
+            self.assertIn(capability, html)
+
+    def test_reviewer_path_is_visible_and_documented(self) -> None:
+        brief = PROJECT_BRIEF.read_text(encoding="utf-8")
+        html = INDEX.read_text(encoding="utf-8")
+
+        self.assertIn("## Reviewer path", brief)
+        self.assertIn('id="review"', html)
+        self.assertIn("Verify the portfolio in three minutes.", html)
+        self.assertEqual(1, html.count("python3 scripts/verify.py"))
+        for step in ("Inspect", "Reproduce", "Challenge"):
+            self.assertIn(step, html)
 
 
 if __name__ == "__main__":

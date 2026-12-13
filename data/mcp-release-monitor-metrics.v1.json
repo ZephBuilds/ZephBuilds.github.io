@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "project": "mcp-rooc-demo",
-  "test_total": 17,
+  "project": "mcp-release-monitor",
+  "test_total": 20,
   "provenance": {
     "strategy": "unittest-discovery",
     "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test*.py",
-    "test_inventory_sha256": "af0561c3a16f58004d4125d82a6f570ad3ab5b1b892b17d84fae511a0008ddf2"
+    "test_inventory_sha256": "3c7fe2ab708a99aab45074b6cb6dc235429da5140f8750443215d1ca457a68f3"
   }
 }

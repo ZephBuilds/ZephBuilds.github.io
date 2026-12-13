@@ -12,7 +12,7 @@ from unittest.mock import patch
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR_PATH = PROJECT_ROOT / "scripts" / "validate_site.py"
 METRICS_PATH = PROJECT_ROOT / "data" / "project-metrics.v1.json"
-MCP_METRICS_PATH = PROJECT_ROOT / "data" / "mcp-rooc-metrics.v1.json"
+MCP_METRICS_PATH = PROJECT_ROOT / "data" / "mcp-release-monitor-metrics.v1.json"
 BAO_METRICS_PATH = PROJECT_ROOT / "data" / "bao-agent-metrics.v1.json"
 
 SPEC = importlib.util.spec_from_file_location("validate_site", VALIDATOR_PATH)
@@ -199,7 +199,7 @@ class PortfolioMetricsContractTest(unittest.TestCase):
                     result = validate_site.main()
         return result, output.getvalue()
 
-    def test_validator_rejects_mcp_rooc_proof_that_diverges_from_metrics(self) -> None:
+    def test_validator_rejects_mcp_release_proof_that_diverges_from_metrics(self) -> None:
         metrics = json.loads(MCP_METRICS_PATH.read_text(encoding="utf-8"))
         declared_total = metrics["test_total"]
         declared_proof = f"{declared_total}/{declared_total}"
@@ -213,20 +213,20 @@ class PortfolioMetricsContractTest(unittest.TestCase):
 
         self.assertEqual(1, result)
         self.assertIn(
-            f"MCP ROOC Demo must show exactly {declared_proof} tests", output
+            f"MCP Release Monitor must show exactly {declared_proof} tests", output
         )
 
-    def test_validator_rejects_duplicate_mcp_rooc_card(self) -> None:
+    def test_validator_rejects_duplicate_mcp_release_card(self) -> None:
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(1, html.count("<h3>MCP ROOC Demo</h3>"))
+        self.assertEqual(1, html.count("<h3>MCP Release Monitor</h3>"))
         self.assertEqual(1, html.count("<h3>Bao Agent Demo</h3>"))
 
         result, output = self.run_with_index(
-            html.replace("<h3>Bao Agent Demo</h3>", "<h3>MCP ROOC Demo</h3>")
+            html.replace("<h3>Bao Agent Demo</h3>", "<h3>MCP Release Monitor</h3>")
         )
 
         self.assertEqual(1, result)
-        self.assertIn("expected exactly one MCP ROOC Demo project card, found 2", output)
+        self.assertIn("expected exactly one MCP Release Monitor project card, found 2", output)
 
     def test_validator_rejects_bao_proof_that_diverges_from_metrics(self) -> None:
         metrics = json.loads(BAO_METRICS_PATH.read_text(encoding="utf-8"))
@@ -248,10 +248,10 @@ class PortfolioMetricsContractTest(unittest.TestCase):
     def test_validator_rejects_duplicate_bao_card(self) -> None:
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(1, html.count("<h3>Bao Agent Demo</h3>"))
-        self.assertEqual(1, html.count("<h3>MCP ROOC Demo</h3>"))
+        self.assertEqual(1, html.count("<h3>MCP Release Monitor</h3>"))
 
         result, output = self.run_with_index(
-            html.replace("<h3>MCP ROOC Demo</h3>", "<h3>Bao Agent Demo</h3>")
+            html.replace("<h3>MCP Release Monitor</h3>", "<h3>Bao Agent Demo</h3>")
         )
 
         self.assertEqual(1, result)

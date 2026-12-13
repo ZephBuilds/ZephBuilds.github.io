@@ -26,7 +26,7 @@ MIN_PNG_BYTES = 1024
 VIEWS = (
     ("desktop", 1440, 900, "/"),
     ("mobile", 390, 844, "/"),
-    ("projects", 1440, 2500, "/?evidence=projects#work"),
+    ("projects", 1440, 4000, "/?evidence=projects#work"),
 )
 
 PROJECTS_CAPTURE_STYLE = b"""<style data-visual-evidence="projects">

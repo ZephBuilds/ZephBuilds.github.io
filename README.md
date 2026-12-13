@@ -30,27 +30,20 @@ each source check it skips and validates the versioned provenance contract;
 with a source checkout it also recalculates the inventory fingerprint.
 It stops at the first failure and returns that command's non-zero exit code. The site validation covers page
 structure, internal anchors, local assets, publication gates, a small denylist
-of private infrastructure markers, and the Enterprise RAG and MCP ROOC test
+of private infrastructure markers, and the Enterprise RAG and MCP Release Monitor test
 proofs against their versioned files in `data/`. The visible passing-test total
 is derived by summing the three canonical project metrics (Enterprise RAG, Bao
-Agent Demo, and MCP ROOC), and validation rejects drift or duplicate totals.
+Agent Demo, and MCP Release Monitor), and validation rejects drift or duplicate totals.
 The visible case-study count is likewise derived from those canonical project
 titles and must appear exactly once.
 
 Trace each gate promise to its local proof in the
 [gate matrix](docs/VERIFICATION.md#gate-matrix).
-The [delivery roadmap](docs/DELIVERY_ROADMAP.md) defines when a case study is
-actually portfolio-ready and keeps future cycles focused on reviewer-visible
-evidence rather than additional internal checks.
-The [readiness scorecard](docs/PORTFOLIO_READINESS_SCORECARD.md) maps all three
-projects to those seven criteria, identifies the strongest lead case, and names
-the shortest evidence gap without adding product scope.
-
 The same `python3 scripts/verify.py` command also validates entirely offline,
 without launching a browser, that all three versioned PNGs exist with their
 exact dimensions: `public/evidence/portfolio-desktop.png` (1440x900),
 `public/evidence/portfolio-mobile.png` (390x844), and
-`public/evidence/portfolio-projects.png` (1440x2500).
+`public/evidence/portfolio-projects.png` (1440x4000).
 
 Capture three sanitized browser views locally with Firefox (no external
 network or third-party dependencies):
@@ -89,12 +82,12 @@ discovery (the default mode never writes):
 python3 scripts/sync_project_metrics.py
 ```
 
-The canonical verifier also checks MCP ROOC discovery against
-`data/mcp-rooc-metrics.v1.json` with an explicit source and project identifier:
+The canonical verifier also checks MCP Release Monitor discovery against
+`data/mcp-release-monitor-metrics.v1.json` with an explicit source and project identifier:
 
 ```bash
-python3 scripts/sync_project_metrics.py --source ../mcp-rooc-demo \
-  --metrics data/mcp-rooc-metrics.v1.json --project mcp-rooc-demo
+python3 scripts/sync_project_metrics.py --source ../mcp-release-monitor \
+  --metrics data/mcp-release-monitor-metrics.v1.json --project mcp-release-monitor
 ```
 
 Bao Agent Demo uses pytest, so its explicit collection strategy is checked
@@ -111,11 +104,8 @@ deterministically with `python3 scripts/sync_project_metrics.py --write`. Use
 `--source PATH` (and optionally `--metrics PATH`) for another local checkout or
 a fixture. Pass `--project ID` when the metric belongs to another project.
 
-## Publication gate
+## Privacy boundary
 
-Before publishing, replace remaining disabled repository buttons with confirmed
-public GitHub URLs and add only approved public contact details.
-Do not add private Discord, Telegram, server, workspace, or infrastructure
-identifiers.
-
-See `docs/PUBLISHING_CHECKLIST.md` and `docs/CV_LINKEDIN_COPY.md`.
+The published site links only to approved public repositories and the public
+GitHub profile. It contains no private chat, server, workspace, credential, or
+infrastructure identifiers.

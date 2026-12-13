@@ -20,7 +20,9 @@
       </a>
       <nav aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="#review">Review</a>
         <a href="#method">Method</a>
+        <a href="#fit">Fit</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -40,7 +42,7 @@
             <a class="button button-secondary" href="#method">See the method</a>
           </div>
           <ul class="signal-list" aria-label="Engineering signals">
-            <li><strong>86</strong><span>passing tests</span></li>
+            <li><strong>89</strong><span>passing tests</span></li>
             <li><strong>3</strong><span>portfolio case studies</span></li>
             <li><strong>0</strong><span>required paid APIs</span></li>
           </ul>
@@ -63,6 +65,42 @@
           </div>
           <div class="orbit orbit-one" aria-hidden="true"></div>
           <div class="orbit orbit-two" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="review-strip" id="review" aria-labelledby="review-title">
+        <div class="review-intro">
+          <p class="eyebrow">Reviewer path</p>
+          <h2 id="review-title">Verify the portfolio in three minutes.</h2>
+          <p>
+            No account, API key, paid service, or private dataset is required.
+            Every public claim has a short path back to code and an executable check.
+          </p>
+        </div>
+        <ol class="review-steps">
+          <li>
+            <span>01 · Inspect</span>
+            <strong>Start with one case study</strong>
+            <p>Each case shows the problem, engineering decision, implementation, measured result, and limitation.</p>
+            <a href="#work">Open case studies →</a>
+          </li>
+          <li>
+            <span>02 · Reproduce</span>
+            <strong>Run the documented verifier</strong>
+            <p>Clone a repository and run its offline verification command against fictional, versioned fixtures.</p>
+            <a href="https://github.com/ZephBuilds">Browse source repositories →</a>
+          </li>
+          <li>
+            <span>03 · Challenge</span>
+            <strong>Check the failure paths</strong>
+            <p>Review abstention, malformed input, injection, provider failure, and redaction tests—not only happy paths.</p>
+            <a href="#method">See the engineering method →</a>
+          </li>
+        </ol>
+        <div class="review-contract" aria-label="Portfolio verification contract">
+          <span>PORTFOLIO CONTRACT</span>
+          <code>python3 scripts/verify.py</code>
+          <p>Checks metrics provenance, semantic structure, privacy markers, accessibility contracts, local assets, and evidence images.</p>
         </div>
       </section>
 
@@ -201,44 +239,208 @@
             <div class="trace-line"><span>messages analyzed</span><strong>5</strong></div>
             <div class="trace-line"><span>tasks extracted</span><strong>3</strong></div>
           </div>
+
+          <section class="case-study-summary" aria-labelledby="bao-case-study-title">
+            <div class="case-study-heading">
+              <p class="project-kicker">Reviewer case study</p>
+              <h4 id="bao-case-study-title">From untrusted chat to bounded, inspectable work</h4>
+            </div>
+            <dl class="case-study-steps">
+              <div>
+                <dt>Problem</dt>
+                <dd>Operational requests arrive as inconsistent messages that may contain unsafe instructions.</dd>
+              </div>
+              <div>
+                <dt>Decision</dt>
+                <dd>Keep the source read-only and make deterministic extraction the offline reference behavior.</dd>
+              </div>
+              <div>
+                <dt>Implementation</dt>
+                <dd>Validate typed tasks, bound retries, sanitize traces, and test prompt-injection fixtures.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>34 tests pass across API, CLI, provider failure, observability, and security contracts.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>The fixture baseline proves controls, not extraction quality across real production conversations.</dd>
+              </div>
+            </dl>
+          </section>
         </article>
 
         <article class="project">
           <div class="project-copy">
             <div class="project-number">03</div>
             <p class="project-kicker">MCP · Secure contracts · Offline demo</p>
-            <h3>MCP ROOC Demo</h3>
+            <h3>MCP Release Monitor</h3>
             <p class="project-problem">
               <strong>Business problem:</strong> Teams need to expose operational
               records to AI clients without leaking fields or allowing state changes.
             </p>
             <p>
-              A minimal Python MCP server and installed client that retrieve one
-              sanitized software-patch record over stdio, validate an allow-listed
+              A read-only Python MCP server and installed client that retrieve one
+              sanitized software release over stdio, validate an allow-listed
               schema, and fail closed on malformed fixture data.
             </p>
             <ul class="tag-list" aria-label="Technology tags">
               <li>Python</li><li>MCP</li><li>FastMCP</li><li>stdio</li><li>Contract testing</li>
             </ul>
             <div class="project-proof">
-              <span><strong>17/17</strong> tests</span>
+              <span><strong>20/20</strong> tests</span>
               <span><strong>1</strong> read-only tool</span>
               <span><strong>Offline</strong> baseline</span>
             </div>
-            <button class="button button-disabled" type="button" disabled>
-              Repository link pending publication
-            </button>
+            <a class="button button-secondary" href="https://github.com/ZephBuilds/mcp-release-monitor">
+              View repository
+            </a>
           </div>
-          <div class="project-panel" aria-label="MCP ROOC protocol summary">
-            <div class="panel-header"><span>tools/list</span><span class="status">VALID</span></div>
-            <pre><code>{
-  "tool": "get_latest_patch",
-  "transport": "stdio",
-  "readOnlyHint": true,
-  "destructiveHint": false,
-  "idempotentHint": true
-}</code></pre>
+          <div class="evidence-pair" aria-label="MCP Release Monitor success and safe-failure evidence">
+            <section class="project-panel evidence-case" aria-labelledby="mcp-success-title">
+              <div class="panel-header">
+                <span id="mcp-success-title">Happy path · real MCP stdio exchange</span>
+                <span class="status">SUCCESS</span>
+              </div>
+              <p class="evidence-command"><span>$</span> .venv/bin/mcp-release-monitor-client</p>
+              <div class="evidence-result">
+                <p><strong>Tool</strong> get_latest_release</p>
+                <p><strong>Release</strong> atlas-api-2026-10 · v2.4.0</p>
+                <p><strong>Source</strong> Fictional packaged fixture; six allow-listed fields.</p>
+              </div>
+            </section>
+
+            <section class="project-panel evidence-case failure" aria-labelledby="mcp-failure-title">
+              <div class="panel-header">
+                <span id="mcp-failure-title">Safe failure · unexpected argument</span>
+                <span class="status safe">REJECTED · SAFE</span>
+              </div>
+              <p class="evidence-command"><span>$</span> .venv/bin/python -m unittest<br />
+                <span class="command-indent">tests.test_stdio_protocol.StdioProtocolTest.test_get_latest_release_rejects_unexpected_argument_safely -v</span>
+              </p>
+              <div class="evidence-result">
+                <p><strong>Result</strong> MCP error returned; test passes.</p>
+                <p><strong>Telemetry</strong> tool · status · duration_ms only.</p>
+                <p><strong>Redacted</strong> Argument value, traceback, path, and environment sentinel.</p>
+              </div>
+            </section>
           </div>
+
+          <section class="case-study-summary" aria-labelledby="mcp-case-study-title">
+            <div class="case-study-heading">
+              <p class="project-kicker">Reviewer case study</p>
+              <h4 id="mcp-case-study-title">From internal release data to a narrow AI-facing contract</h4>
+            </div>
+            <dl class="case-study-steps">
+              <div>
+                <dt>Problem</dt>
+                <dd>AI clients need operational context without broad database access or accidental state changes.</dd>
+              </div>
+              <div>
+                <dt>Decision</dt>
+                <dd>Expose one read-only tool and allow-list the public response instead of forwarding source records.</dd>
+              </div>
+              <div>
+                <dt>Implementation</dt>
+                <dd>Validate a packaged fixture, serve six fields over MCP stdio, and redact rejected inputs.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>20 tests pass, including a real client/server exchange and safe malformed-input failures.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>The demo proves a single-tool contract, not multi-tenant authorization or live release ingestion.</dd>
+              </div>
+            </dl>
+          </section>
+        </article>
+      </section>
+
+        <article class="project">
+          <div class="project-copy">
+            <div class="project-number">04</div>
+            <p class="project-kicker">Next.js · Supabase · Autonomous cron · Vercel</p>
+            <h3>Niflheim Guild App</h3>
+            <p class="project-problem">
+              A 76-person gaming guild needed a private roster, event RSVP, attendance tracking, and
+              formation-builder — all editable by officers without exposing raw database access.
+            </p>
+            <div class="project-proof">
+              <span>TypeScript</span><span>Next.js 16</span><span>Supabase</span><span>Discord OAuth</span><span>Vercel</span>
+            </div>
+          </div>
+          <section class="case-study-summary" aria-labelledby="guild-case-study-title">
+            <div class="case-study-heading">
+              <p class="project-kicker">Case study</p>
+              <h4 id="guild-case-study-title">From spreadsheets to an auditable, autonomously-maintained guild ops platform</h4>
+            </div>
+            <dl class="case-study-steps">
+              <div>
+                <dt>Problem</dt>
+                <dd>Roster and event data lived in Discord messages and Google Sheets. No single source of truth, no access control, formation-building was manual copy-paste.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Built a private Next.js app backed by Supabase with Discord OAuth. Officers manage the roster; members RSVP with class/power snapshots. Formation Builder assembles parties with power and attendance tiebreakers.</dd>
+              </div>
+              <div>
+                <dt>Autonomous development</dt>
+                <dd>An Hermes cron agent runs every 60 minutes, reads PROJECT_STATUS.md, implements one prioritized feature, typechecks, builds, commits, and deploys to Vercel — with no human in the loop.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>40+ autonomous commits over 48 hours. Live at <a href="https://niflheim-guild-app.vercel.app" rel="noopener">niflheim-guild-app.vercel.app</a>. Roster, RSVP, attendance history, copyForDiscord, and formation builder all shipped autonomously.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>Autonomous agent introduced a React hook ordering bug (error #310, Chrome-only) that required manual bisect to diagnose. Atomic cron prompts mitigate but don't eliminate this class of issue.</dd>
+              </div>
+            </dl>
+          </section>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <div class="project-number">05</div>
+            <p class="project-kicker">Next.js · SQLite · Tailwind · Real-time bridge</p>
+            <h3>Hermes Agent Dashboard</h3>
+            <p class="project-problem">
+              Running multiple AI agents (crons, gateways, Discord bots) with no visibility into
+              execution health, context degradation, or error patterns.
+            </p>
+            <div class="project-proof">
+              <span>TypeScript</span><span>Next.js</span><span>better-sqlite3</span><span>Tailwind</span><span>Tailscale</span>
+            </div>
+          </div>
+          <section class="case-study-summary" aria-labelledby="dashboard-case-study-title">
+            <div class="case-study-heading">
+              <p class="project-kicker">Case study</p>
+              <h4 id="dashboard-case-study-title">Real-time observability for a multi-agent Hermes gateway</h4>
+            </div>
+            <dl class="case-study-steps">
+              <div>
+                <dt>Problem</dt>
+                <dd>No way to see at a glance which crons were healthy, which had consecutive errors, or whether context degradation was slowing down agent execution.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Next.js app with a server-side API route that reads Hermes' local SQLite databases (jobs.json + executions.db) directly. No backend server — the app is the bridge.</dd>
+              </div>
+              <div>
+                <dt>Context health proxy</dt>
+                <dd>Execution duration is used as a proxy for context weight: green &lt;120s, yellow 120–300s, red &gt;300s. Informed by Anthropic's documented context degradation pattern.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Multi-profile tabs (nix, memo, bao, faro), 7-day execution chart, consecutive-error alerts, per-job filter. Live at <a href="https://hermes-dashboard-inky.vercel.app" rel="noopener">hermes-dashboard-inky.vercel.app</a>.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>Vercel deployment requires a local bridge process + Tailscale Funnel to expose the SQLite files. Not a zero-config deploy.</dd>
+              </div>
+            </dl>
+          </section>
         </article>
       </section>
 
@@ -255,12 +457,38 @@
         </div>
       </section>
 
+      <section class="section fit" id="fit" aria-labelledby="fit-title">
+        <div class="section-heading">
+          <p class="eyebrow">Role fit</p>
+          <h2 id="fit-title">Where I can contribute.</h2>
+          <p>Evidence-first implementation for teams turning AI prototypes into systems they can review, test, and operate.</p>
+        </div>
+        <div class="fit-grid">
+          <article>
+            <span>01</span>
+            <h3>AI agent engineering</h3>
+            <p>Tool contracts, authority boundaries, structured outputs, safe failure paths, and observable execution.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>RAG and evaluation</h3>
+            <p>Grounded retrieval, citations, abstention, adversarial fixtures, and reproducible quality gates.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Python automation</h3>
+            <p>Typed services, deterministic baselines, CLI workflows, test suites, and CI-backed delivery.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <p class="eyebrow">Next step</p>
         <h2 id="contact-title">Looking for practical AI systems work.</h2>
         <p>
-          Interested in Python, agent evaluation, RAG reliability, automation,
-          and the infrastructure that makes AI behavior observable.
+          Open to practical AI engineering work across Python, agent evaluation,
+          RAG reliability, automation, and the infrastructure that makes AI
+          behavior observable.
         </p>
         <p class="contact-note">
           Review the code and verification evidence on

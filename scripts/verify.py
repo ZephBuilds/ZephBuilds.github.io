@@ -32,17 +32,17 @@ SOURCE_CHECKS = (
         ),
     ),
     (
-        "mcp-rooc-demo",
-        "../mcp-rooc-demo",
+        "mcp-release-monitor",
+        "../mcp-release-monitor",
         (
             sys.executable,
             "scripts/sync_project_metrics.py",
             "--source",
-            "../mcp-rooc-demo",
+            "../mcp-release-monitor",
             "--metrics",
-            "data/mcp-rooc-metrics.v1.json",
+            "data/mcp-release-monitor-metrics.v1.json",
             "--project",
-            "mcp-rooc-demo",
+            "mcp-release-monitor",
         ),
     ),
 )

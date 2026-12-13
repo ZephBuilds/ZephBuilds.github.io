@@ -214,7 +214,7 @@ class VerifyCommandTest(unittest.TestCase):
         expected_evidence = {
             "public/evidence/portfolio-desktop.png": "1440x900",
             "public/evidence/portfolio-mobile.png": "390x844",
-            "public/evidence/portfolio-projects.png": "1440x2500",
+            "public/evidence/portfolio-projects.png": "1440x4000",
         }
         for filename, dimensions in expected_evidence.items():
             self.assertRegex(
@@ -312,7 +312,7 @@ class VerifyCommandTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "portfolio"
             root.mkdir()
-            for sibling in ("enterprise-rag-agent", "bao-agent-demo", "mcp-rooc-demo"):
+            for sibling in ("enterprise-rag-agent", "bao-agent-demo", "mcp-release-monitor"):
                 (root.parent / sibling).mkdir()
             with patch.object(verify, "ROOT", root):
                 result = verify.main()
@@ -346,11 +346,11 @@ class VerifyCommandTest(unittest.TestCase):
                         verify.sys.executable,
                         "scripts/sync_project_metrics.py",
                         "--source",
-                        "../mcp-rooc-demo",
+                        "../mcp-release-monitor",
                         "--metrics",
-                        "data/mcp-rooc-metrics.v1.json",
+                        "data/mcp-release-monitor-metrics.v1.json",
                         "--project",
-                        "mcp-rooc-demo",
+                        "mcp-release-monitor",
                     ),
                     cwd=root,
                     check=False,
@@ -388,7 +388,7 @@ class VerifyCommandTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "portfolio"
             root.mkdir()
-            for sibling in ("enterprise-rag-agent", "bao-agent-demo", "mcp-rooc-demo"):
+            for sibling in ("enterprise-rag-agent", "bao-agent-demo", "mcp-release-monitor"):
                 (root.parent / sibling).mkdir()
             with patch.object(verify, "ROOT", root):
                 result = verify.main()
@@ -434,7 +434,7 @@ class VerifyCommandTest(unittest.TestCase):
             3, result.stdout.count("PASS: standalone metrics provenance is valid")
         )
         self.assertIn("PASS: isolated versioned data validation", result.stdout)
-        for project in ("enterprise-rag-agent", "bao-agent-demo", "mcp-rooc-demo"):
+        for project in ("enterprise-rag-agent", "bao-agent-demo", "mcp-release-monitor"):
             self.assertIn(project, result.stdout)
 
     def test_isolated_checkout_rejects_swapped_unittest_metrics(self) -> None:
@@ -459,7 +459,7 @@ class VerifyCommandTest(unittest.TestCase):
                 encoding="utf-8",
             )
             enterprise_metrics = root / "data" / "project-metrics.v1.json"
-            mcp_metrics = root / "data" / "mcp-rooc-metrics.v1.json"
+            mcp_metrics = root / "data" / "mcp-release-monitor-metrics.v1.json"
             enterprise_contents = enterprise_metrics.read_bytes()
             mcp_contents = mcp_metrics.read_bytes()
             enterprise_metrics.write_bytes(mcp_contents)

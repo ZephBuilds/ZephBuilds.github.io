@@ -9,7 +9,6 @@ import unittest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "scripts" / "sync_project_metrics.py"
-PUBLISHING_CHECKLIST = PROJECT_ROOT / "docs" / "PUBLISHING_CHECKLIST.md"
 
 
 class SyncProjectMetricsTest(unittest.TestCase):
@@ -134,14 +133,14 @@ class SyncProjectMetricsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             source = self.make_source(root)
-            metrics = root / "mcp-rooc-metrics.v1.json"
+            metrics = root / "mcp-release-monitor-metrics.v1.json"
 
             result = self.run_tool(
-                source, metrics, "--project", "mcp-rooc-demo", "--write"
+                source, metrics, "--project", "mcp-release-monitor", "--write"
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertEqual("mcp-rooc-demo", json.loads(metrics.read_text())["project"])
+            self.assertEqual("mcp-release-monitor", json.loads(metrics.read_text())["project"])
 
     def test_pytest_strategy_records_collected_items(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -182,16 +181,6 @@ class SyncProjectMetricsTest(unittest.TestCase):
             artifact = json.loads(metrics.read_text())
             self.assertEqual(3, artifact["test_total"])
             self.assertEqual("pytest-collection", artifact["provenance"]["strategy"])
-
-
-class PublishingChecklistContractTest(unittest.TestCase):
-    def test_offline_verification_precedes_local_preview(self) -> None:
-        checklist = PUBLISHING_CHECKLIST.read_text(encoding="utf-8")
-
-        offline_verification = checklist.index("python3 scripts/verify.py")
-        local_preview = checklist.index("python3 -m http.server")
-
-        self.assertLess(offline_verification, local_preview)
 
 
 if __name__ == "__main__":

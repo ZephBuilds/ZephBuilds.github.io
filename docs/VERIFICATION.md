@@ -31,7 +31,7 @@ For a faster structural-only check, run `python3 scripts/validate_site.py`.
 Before publication, generate the versionable desktop, mobile, and focused
 projects proof with `python3 scripts/capture_visual_evidence.py`, inspect all
 three PNGs, and complete
-the remaining manual checks in `PUBLISHING_CHECKLIST.md`. This browser command
+the remaining manual browser checks. This command
 is intentionally separate from the CI gate because Firefox is a local review
 dependency; it uses no external network.
 
