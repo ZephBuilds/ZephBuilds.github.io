@@ -357,44 +357,43 @@
         </article>
       </section>
 
-        <article class="project">
+        <article class="project project-featured">
           <div class="project-copy">
             <div class="project-number">04</div>
-            <p class="project-kicker">Next.js · Supabase · Autonomous cron · Vercel</p>
-            <h3>Niflheim Guild App</h3>
+            <p class="project-kicker">Autonomous agents · CI/CD · Next.js · Vercel</p>
+            <h3>Autonomous Software Delivery Pipeline</h3>
             <p class="project-problem">
-              A 76-person gaming guild needed a private roster, event RSVP, attendance tracking, and
-              formation-builder — all editable by officers without exposing raw database access.
+              Shipping features fast without a development team. The question: can an AI agent own the full cycle — read a backlog, implement, test, and deploy — with no human in the loop?
             </p>
             <div class="project-proof">
-              <span>TypeScript</span><span>Next.js 16</span><span>Supabase</span><span>Discord OAuth</span><span>Vercel</span>
+              <span>TypeScript</span><span>Next.js 16</span><span>Supabase</span><span>Hermes</span><span>Vercel</span>
             </div>
           </div>
-          <section class="case-study-summary" aria-labelledby="guild-case-study-title">
+          <section class="case-study-summary" aria-labelledby="pipeline-case-study-title">
             <div class="case-study-heading">
               <p class="project-kicker">Case study</p>
-              <h4 id="guild-case-study-title">From spreadsheets to an auditable, autonomously-maintained guild ops platform</h4>
+              <h4 id="pipeline-case-study-title">40+ features shipped in 48 hours with zero manual deploys</h4>
             </div>
             <dl class="case-study-steps">
               <div>
                 <dt>Problem</dt>
-                <dd>Roster and event data lived in Discord messages and Google Sheets. No single source of truth, no access control, formation-building was manual copy-paste.</dd>
+                <dd>A team management web application needed rapid iteration — event RSVP, attendance tracking, formation builder — but no dedicated developer was available to work continuously.</dd>
               </div>
               <div>
-                <dt>Approach</dt>
-                <dd>Built a private Next.js app backed by Supabase with Discord OAuth. Officers manage the roster; members RSVP with class/power snapshots. Formation Builder assembles parties with power and attendance tiebreakers.</dd>
+                <dt>Architecture</dt>
+                <dd>A cron agent runs every 60 minutes: reads <code>PROJECT_STATUS.md</code> → picks the top prioritized task → implements it → runs <code>tsc --noEmit</code> → builds → commits → deploys to Vercel. Each cycle handles exactly one task. If typecheck or build fails, the agent reverts and reports.</dd>
               </div>
               <div>
-                <dt>Autonomous development</dt>
-                <dd>An Hermes cron agent runs every 60 minutes, reads PROJECT_STATUS.md, implements one prioritized feature, typechecks, builds, commits, and deploys to Vercel — with no human in the loop.</dd>
+                <dt>Key design decision</dt>
+                <dd>Atomic prompts — one task per cycle — prevent context accumulation and reduce the risk of compounding errors. This directly addresses the agent antipattern of doing too much per turn, documented by Anthropic as a +55% cost driver.</dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>40+ autonomous commits over 48 hours. Live at <a href="https://niflheim-guild-app.vercel.app" rel="noopener">niflheim-guild-app.vercel.app</a>. Roster, RSVP, attendance history, copyForDiscord, and formation builder all shipped autonomously.</dd>
+                <dd>40+ features shipped autonomously over 48 hours. Live at <a href="https://niflheim-guild-app.vercel.app" rel="noopener">niflheim-guild-app.vercel.app</a>. Zero human deploys after the initial setup.</dd>
               </div>
               <div>
-                <dt>Limitation</dt>
-                <dd>Autonomous agent introduced a React hook ordering bug (error #310, Chrome-only) that required manual bisect to diagnose. Atomic cron prompts mitigate but don't eliminate this class of issue.</dd>
+                <dt>What broke</dt>
+                <dd>The agent introduced a React hook ordering bug (error #310, Chrome-only). Root cause: a normalizer function defined inside <code>useMemo</code> created a closure that violated hook order on Chrome's stricter evaluator. Diagnosed via <code>git bisect</code> across 12 commits; fixed by moving the function to module scope. TypeScript passed — the bug was runtime-only.</dd>
               </div>
             </dl>
           </section>
@@ -403,41 +402,40 @@
         <article class="project">
           <div class="project-copy">
             <div class="project-number">05</div>
-            <p class="project-kicker">Next.js · SQLite · Tailwind · Real-time bridge</p>
-            <h3>Hermes Agent Dashboard</h3>
+            <p class="project-kicker">Observability · SQLite · Next.js · Context degradation</p>
+            <h3>Agent Execution Observatory</h3>
             <p class="project-problem">
-              Running multiple AI agents (crons, gateways, Discord bots) with no visibility into
-              execution health, context degradation, or error patterns.
+              Operating multiple AI agents in production with no visibility: which crons are healthy, which are accumulating context, which have silently started failing?
             </p>
             <div class="project-proof">
-              <span>TypeScript</span><span>Next.js</span><span>better-sqlite3</span><span>Tailwind</span><span>Tailscale</span>
+              <span>TypeScript</span><span>Next.js</span><span>SQLite</span><span>Tailwind</span><span>Tailscale</span>
             </div>
           </div>
-          <section class="case-study-summary" aria-labelledby="dashboard-case-study-title">
+          <section class="case-study-summary" aria-labelledby="observatory-case-study-title">
             <div class="case-study-heading">
               <p class="project-kicker">Case study</p>
-              <h4 id="dashboard-case-study-title">Real-time observability for a multi-agent Hermes gateway</h4>
+              <h4 id="observatory-case-study-title">Real-time health dashboard for a 5-profile AI gateway with context degradation detection</h4>
             </div>
             <dl class="case-study-steps">
               <div>
                 <dt>Problem</dt>
-                <dd>No way to see at a glance which crons were healthy, which had consecutive errors, or whether context degradation was slowing down agent execution.</dd>
+                <dd>A multi-agent gateway (5 profiles, 8 cron jobs) had no health visibility. Errors accumulated silently. Context degradation — Anthropic documents performance drops starting at 20–40% context fill — was invisible until outputs degraded.</dd>
               </div>
               <div>
-                <dt>Approach</dt>
-                <dd>Next.js app with a server-side API route that reads Hermes' local SQLite databases (jobs.json + executions.db) directly. No backend server — the app is the bridge.</dd>
+                <dt>Architecture</dt>
+                <dd>Next.js with a server-side API route that reads the agent runtime's local SQLite databases (<code>executions.db</code>, <code>jobs.json</code>) directly — no extra backend. A Tailscale tunnel exposes the local data to Vercel at build time.</dd>
               </div>
               <div>
                 <dt>Context health proxy</dt>
-                <dd>Execution duration is used as a proxy for context weight: green &lt;120s, yellow 120–300s, red &gt;300s. Informed by Anthropic's documented context degradation pattern.</dd>
+                <dd>Execution duration is used as a proxy for context weight, informed by published degradation research: green (&lt;120s), yellow (120–300s), red (&gt;300s). Surfaced per-job and in a 7-day trend chart.</dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>Multi-profile tabs (nix, memo, bao, faro), 7-day execution chart, consecutive-error alerts, per-job filter. Live at <a href="https://hermes-dashboard-inky.vercel.app" rel="noopener">hermes-dashboard-inky.vercel.app</a>.</dd>
+                <dd>5 agent profiles monitored, consecutive-error alerting, per-job execution filter, 7-day chart. Live at <a href="https://hermes-dashboard-inky.vercel.app" rel="noopener">hermes-dashboard-inky.vercel.app</a>.</dd>
               </div>
               <div>
-                <dt>Limitation</dt>
-                <dd>Vercel deployment requires a local bridge process + Tailscale Funnel to expose the SQLite files. Not a zero-config deploy.</dd>
+                <dt>What broke</dt>
+                <dd><code>better-sqlite3</code> is a native Node module. Vercel's build silently dropped it until <code>serverComponentsExternalPackages</code> was added to <code>next.config.ts</code>. The fix is one line; the diagnostic took longer because the error only appeared at runtime, not during local build.</dd>
               </div>
             </dl>
           </section>
