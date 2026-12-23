@@ -327,8 +327,8 @@ footer a { color: var(--mint); text-decoration: none; }
 }
 
 @media (max-width: 560px) {
-  .site-header { align-items: flex-start; }
-  nav { gap: 0.8rem; }
+  .site-header { align-items: flex-start; flex-wrap: wrap; }
+  nav { flex-basis: 100%; justify-content: space-between; gap: 0.5rem; }
   nav a { font-size: 0.78rem; }
   h1 { font-size: 3.3rem; }
   .signal-list { flex-direction: column; }

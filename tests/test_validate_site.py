@@ -219,10 +219,10 @@ class PortfolioMetricsContractTest(unittest.TestCase):
     def test_validator_rejects_duplicate_mcp_release_card(self) -> None:
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(1, html.count("<h3>MCP Release Monitor</h3>"))
-        self.assertEqual(1, html.count("<h3>Bao Agent Demo</h3>"))
+        self.assertEqual(1, html.count("<h3>Secure Task Extraction Agent</h3>"))
 
         result, output = self.run_with_index(
-            html.replace("<h3>Bao Agent Demo</h3>", "<h3>MCP Release Monitor</h3>")
+            html.replace("<h3>Secure Task Extraction Agent</h3>", "<h3>MCP Release Monitor</h3>")
         )
 
         self.assertEqual(1, result)
@@ -242,20 +242,20 @@ class PortfolioMetricsContractTest(unittest.TestCase):
 
         self.assertEqual(1, result)
         self.assertIn(
-            f"Bao Agent Demo must show exactly {declared_proof} tests", output
+            f"Secure Task Extraction Agent must show exactly {declared_proof} tests", output
         )
 
     def test_validator_rejects_duplicate_bao_card(self) -> None:
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(1, html.count("<h3>Bao Agent Demo</h3>"))
+        self.assertEqual(1, html.count("<h3>Secure Task Extraction Agent</h3>"))
         self.assertEqual(1, html.count("<h3>MCP Release Monitor</h3>"))
 
         result, output = self.run_with_index(
-            html.replace("<h3>MCP Release Monitor</h3>", "<h3>Bao Agent Demo</h3>")
+            html.replace("<h3>MCP Release Monitor</h3>", "<h3>Secure Task Extraction Agent</h3>")
         )
 
         self.assertEqual(1, result)
-        self.assertIn("expected exactly one Bao Agent Demo project card, found 2", output)
+        self.assertIn("expected exactly one Secure Task Extraction Agent project card, found 2", output)
 
 
 class AccessibilityContractTest(unittest.TestCase):
@@ -345,6 +345,16 @@ class AccessibilityContractTest(unittest.TestCase):
 
         self.assertEqual(1, result)
         self.assertIn("skip link must target the main landmark", output)
+
+    def test_stylesheet_wraps_mobile_navigation(self) -> None:
+        css = (PROJECT_ROOT / "styles.css").read_text(encoding="utf-8")
+
+        self.assertTrue(validate_site.has_mobile_navigation_wrap(css))
+        self.assertFalse(
+            validate_site.has_mobile_navigation_wrap(
+                css.replace("flex-wrap: wrap;", "flex-wrap: nowrap;")
+            )
+        )
 
     def test_rejects_stylesheet_without_visible_focus_outline(self) -> None:
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")

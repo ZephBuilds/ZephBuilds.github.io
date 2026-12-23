@@ -2,7 +2,7 @@
 
 **AI agent engineering** — I build autonomous systems that can prove what they did.
 
-Currently working on agents that implement, test, and deploy their own features, and observability infrastructure to know when they start degrading.
+Currently working on bounded AI agents, grounded retrieval, and reproducible offline evaluation.
 
 ---
 
@@ -10,18 +10,18 @@ Currently working on agents that implement, test, and deploy their own features,
 
 | Project | What it is | Live |
 |---|---|---|
-| [Autonomous Delivery Pipeline](https://zephbuilds.github.io/#work) | Cron agent that ships features end-to-end without human intervention. 40+ features in 48h. | [niflheim-guild-app.vercel.app](https://niflheim-guild-app.vercel.app) |
-| [Agent Execution Observatory](https://zephbuilds.github.io/#work) | Real-time health dashboard for a multi-agent gateway with context degradation detection | [hermes-dashboard-inky.vercel.app](https://hermes-dashboard-inky.vercel.app) |
-| [Enterprise RAG Agent](https://zephbuilds.github.io/#work) | Retrieval system with guardrails, adversarial fixtures, and offline CI verification | [github.com/ZephBuilds](https://github.com/ZephBuilds) |
+| [Enterprise RAG Agent](https://zephbuilds.github.io/#work) | Grounded retrieval with adversarial fixtures, abstention, citations, and offline evaluation. | [Repository](https://github.com/ZephBuilds/enterprise-rag-agent) |
+| [Secure Task Extraction Agent](https://zephbuilds.github.io/#work) | Typed extraction from untrusted messages with read-only behavior and sanitized telemetry. | [Repository](https://github.com/ZephBuilds/bao-agent-demo) |
+| [MCP Release Monitor](https://zephbuilds.github.io/#work) | One read-only MCP tool with an allow-listed public payload and fail-closed errors. | [Repository](https://github.com/ZephBuilds/mcp-release-monitor) |
 
 ---
 
 ### How I work
 
-- Atomic agent prompts — one task per cycle, revert on failure
-- Typecheck and build gates before every deploy
-- Context degradation monitoring as a first-class concern
-- Document what broke, not just what worked
+- Narrow tool authority and explicit trust boundaries
+- Deterministic fixtures and offline verification
+- Success and adversarial paths for every public case
+- Measured claims backed by versioned test inventories
 
 ---
 

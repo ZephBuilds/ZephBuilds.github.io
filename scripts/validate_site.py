@@ -21,7 +21,7 @@ REQUIRED_EVIDENCE = {
 }
 REQUIRED_SECTIONS = {"work", "method", "fit", "contact"}
 CANONICAL_PROJECT_TITLES = (
-    "Bao Agent Demo",
+    "Secure Task Extraction Agent",
     "Enterprise RAG Agent",
     "MCP Release Monitor",
 )
@@ -230,11 +230,28 @@ def png_dimensions(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", header[16:24])
 
 
+def has_mobile_navigation_wrap(css: str) -> bool:
+    """Return whether narrow layouts place navigation on its own wrapped row."""
+    mobile_blocks = css_blocks(css, r"@media\s*\(\s*max-width\s*:\s*560px\s*\)")
+    for block in mobile_blocks:
+        header_wrap = False
+        navigation_row = False
+        for selectors, declarations in declarations_by_selector(block):
+            if ".site-header" in selectors:
+                header_wrap = declarations.get("flex-wrap") == "wrap"
+            if "nav" in selectors:
+                navigation_row = declarations.get("flex-basis") == "100%"
+        if header_wrap and navigation_row:
+            return True
+    return False
+
+
 def main() -> int:
     errors: list[str] = []
     reduced_motion_scroll = False
     reduced_motion_transition = False
     reduced_motion_animation = False
+    mobile_navigation_wrap = False
     enterprise_rag_test_total: int | None = None
     mcp_release_test_total: int | None = None
     bao_agent_test_total: int | None = None
@@ -303,22 +320,22 @@ def main() -> int:
     try:
         bao_metrics = json.loads(BAO_AGENT_METRICS.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        errors.append(f"invalid Bao Agent metrics: {error}")
+        errors.append(f"invalid Secure Task Extraction Agent metrics: {error}")
     else:
         if not isinstance(bao_metrics, dict):
-            errors.append("Bao Agent metrics must be a JSON object")
+            errors.append("Secure Task Extraction Agent metrics must be a JSON object")
         else:
             if bao_metrics.get("schema_version") != 1:
-                errors.append("Bao Agent metrics schema_version must be 1")
+                errors.append("Secure Task Extraction Agent metrics schema_version must be 1")
             if bao_metrics.get("project") != "bao-agent-demo":
-                errors.append("Bao Agent metrics must describe bao-agent-demo")
+                errors.append("Secure Task Extraction Agent metrics must describe bao-agent-demo")
             test_total = bao_metrics.get("test_total")
             if (
                 isinstance(test_total, bool)
                 or not isinstance(test_total, int)
                 or test_total < 1
             ):
-                errors.append("Bao Agent metrics test_total must be a positive integer")
+                errors.append("Secure Task Extraction Agent metrics test_total must be a positive integer")
             else:
                 bao_agent_test_total = test_total
 
@@ -375,6 +392,8 @@ def main() -> int:
             for _, declarations in focus_rules
         ):
             errors.append("stylesheets must define a visible :focus-visible outline")
+        if has_mobile_navigation_wrap(css):
+            mobile_navigation_wrap = True
         reduced_motion_blocks = css_blocks(
             css, r"@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)"
         )
@@ -399,6 +418,8 @@ def main() -> int:
         errors.append(
             "reduced-motion styles must disable universal animations with none !important"
         )
+    if not mobile_navigation_wrap:
+        errors.append("mobile styles must wrap primary navigation onto its own row")
     expected_case_study_total = len(CANONICAL_PROJECT_TITLES)
     if parser.project_articles != expected_case_study_total:
         errors.append(
@@ -497,11 +518,11 @@ def main() -> int:
                 f"{expected_test_proof[0]} tests in project proof"
             )
     bao_agent_cards = [
-        card for card in parser.project_cards if card["title"] == "Bao Agent Demo"
+        card for card in parser.project_cards if card["title"] == "Secure Task Extraction Agent"
     ]
     if len(bao_agent_cards) != 1:
         errors.append(
-            "expected exactly one Bao Agent Demo project card, "
+            "expected exactly one Secure Task Extraction Agent project card, "
             f"found {len(bao_agent_cards)}"
         )
     elif bao_agent_test_total is not None:
@@ -514,7 +535,7 @@ def main() -> int:
         ]
         if test_proofs != [expected_test_proof]:
             errors.append(
-                "Bao Agent Demo must show exactly "
+                "Secure Task Extraction Agent must show exactly "
                 f"{expected_test_proof[0]} tests in project proof"
             )
     for marker in PRIVATE_MARKERS:
@@ -527,7 +548,7 @@ def main() -> int:
         return 1
     print(
         "PASS: structure, viewport, accessibility, anchors, assets, project cards, "
-        "derived aggregate test total, Enterprise RAG, Bao Agent, and MCP Release Monitor "
+        "derived aggregate test total, Enterprise RAG, Secure Task Extraction Agent, and MCP Release Monitor "
         "test proofs, publication gates, "
         "reduced motion, privacy"
     )

@@ -28,7 +28,7 @@ The three projects demonstrate complementary controls:
     knowledge when answers may be unsupported or stale.
   - **Verifiable control:** Offline adversarial evaluation checks citations,
     abstention, authority, currency, and fail-closed validation.
-- **Bao Agent Demo**
+- **Secure Task Extraction Agent**
   - **Business problem:** Teams need to turn untrusted messages into actionable
     work without unsafe writes or sensitive telemetry.
   - **Verifiable control:** Tests exercise typed extraction, read-only behavior,

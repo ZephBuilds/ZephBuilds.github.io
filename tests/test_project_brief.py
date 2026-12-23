@@ -8,7 +8,7 @@ PROJECT_BRIEF = PROJECT_ROOT / "docs" / "PROJECT_BRIEF.md"
 INDEX = PROJECT_ROOT / "index.html"
 CANONICAL_PROJECT_TITLES = (
     "Enterprise RAG Agent",
-    "Bao Agent Demo",
+    "Secure Task Extraction Agent",
     "MCP Release Monitor",
 )
 

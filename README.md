@@ -90,7 +90,7 @@ python3 scripts/sync_project_metrics.py --source ../mcp-release-monitor \
   --metrics data/mcp-release-monitor-metrics.v1.json --project mcp-release-monitor
 ```
 
-Bao Agent Demo uses pytest, so its explicit collection strategy is checked
+Secure Task Extraction Agent uses pytest, so its explicit collection strategy is checked
 against its own versioned metric:
 
 ```bash
